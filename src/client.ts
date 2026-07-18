@@ -225,8 +225,6 @@ class AudioNamespace {
     const fileBuf = toBuffer(req.file);
     const filename = req.filename ?? (typeof req.file === "string" ? basename(req.file) : "audio.mp3");
     const fd = new FormData();
-    const body = { model: req.model ?? "sydear-galaxy", prompt: req.prompt };
-    fd.append("file", new Blob([fileBuf]), filename);
     fd.append("model", req.model ?? "sydear-stt-1");
     if (req.language) fd.append("language", req.language);
     if (req.response_format) fd.append("response_format", req.response_format);
@@ -249,7 +247,7 @@ class ImagesNamespace {
       prompt: req.prompt,
       n: req.n ?? 1,
       size: req.size ?? "1024x1024",
-      ...req,
+
     };
     const res = await this.client._request("POST", "/images/generations", {
       method: "POST",
@@ -262,8 +260,8 @@ class ImagesNamespace {
   async edit(req: ImageEditRequest): Promise<unknown> {
     const fd = new FormData();
     const body = { model: req.model ?? "sydear-galaxy", prompt: req.prompt };
-    fd.append("image", new Blob([toBuffer(req.image)]), "image.png");
-    if (req.mask) fd.append("mask", new Blob([toBuffer(req.mask)]), "mask.png");
+    fd.append("image", new Blob([new Uint8Array(toBuffer(req.image))]), "image.png");
+    if (req.mask) fd.append("mask", new Blob([new Uint8Array(toBuffer(req.mask))]), "mask.png");
     // prompt already added via body
     fd.append("model", req.model ?? "sydear-galaxy");
     const res = await this.client._request("POST", "/images/edits", {

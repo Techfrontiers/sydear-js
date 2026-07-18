@@ -1,7 +1,7 @@
 {
   "name": "sydear",
   "version": "0.1.0",
-  "description": "Sydear API — chat, audio, image, music, video. Thin wrapper for Node.js 18+ and TypeScript.",
+  "description": "Sydear API \u2014 chat, audio, image, music, video. Thin wrapper for Node.js 18+ and TypeScript.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
@@ -16,10 +16,11 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "build.py"
   ],
   "scripts": {
-    "build": "tsc && node build.js",
+    "build": "tsc && python3 build.py",
     "test": "node --test examples/",
     "lint": "tsc --noEmit"
   },
